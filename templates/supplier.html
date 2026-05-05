@@ -1,0 +1,21 @@
+{% extends 'flatpages/default.html' %}
+
+{% block title %}
+    <title>List Supplier</title>
+{% endblock title %}
+
+{% block content %}
+{% for material in materials %}
+    <div class='card'>
+        <div class='line-1'>
+            <p>{{ material.supplier.name_supplier }}</p>
+        </div>
+        <div class='line-2'>
+            <p>Рейтинг {{ material.supplier.rating }}</p>
+            <p>Закупочная цена {{ material.zak_price }}</p>
+            <p>Средний срок доставки {{ material.ang_delivery }}</p>
+        </div>
+    </div>
+{% endfor %}
+<a class='btn' href="{% url 'home' %}">Back</a>
+{% endblock content %}
